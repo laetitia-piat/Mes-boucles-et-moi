@@ -143,7 +143,7 @@ export default async function HomePage() {
               </p>
 
               <Link
-                href="/creations"
+                href="/creation"
                 className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
               >
                 Découvrir les créations
