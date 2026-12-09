@@ -56,8 +56,8 @@ export default function contactPage() {
       <AnnouncementBar />
       <Header />
       <HeroSection />
-      <section className="relative z-10 mx-auto max-w-[1180px] px-5 py-10 md:px-8 lg:py-16">
-        <h1 className="mb-12 text-center font-serif text-4xl italic text-[#b75b67] md:text-5xl">
+      <section className="relative z-10 mx-auto max-w-[1180px] md:px-8 lg:py-16">
+        <h1 className="mb-5 text-center font-serif text-4xl italic text-[#b75b67] md:text-5xl">
           Contactez-moi ♡
         </h1>
 
@@ -92,22 +92,6 @@ export default function contactPage() {
                   title="Atelier"
                   content="Chartres, France"
                 />
-              </div>
-
-              {/* Décoration */}
-              <div className="mt-10 items-end">
-                <div className="flex flex-row justify-center leading-none">
-                  <img
-                    src="/images/flower.png"
-                    alt="Fleur"
-                    className="h-[150px]"
-                  />
-                  <img
-                    src="/images/blackCat.png"
-                    alt="Chat noir"
-                    className="h-[150px]"
-                  />
-                </div>
               </div>
             </div>
           </div>
