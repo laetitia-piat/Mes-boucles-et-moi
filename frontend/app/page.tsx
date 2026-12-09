@@ -117,7 +117,7 @@ export default async function HomePage() {
             <img
               src="/images/creations/creations-presentoir.jpg"
               alt="Créations artisanales Mes Boucles et Moi"
-              className="h-full max-h-[480px] min-h-[300px] w-full object-cover"
+              className="max-h-[420px] min-h-[280px] w-full object-cover"
             />
           </div>
 
@@ -128,11 +128,11 @@ export default async function HomePage() {
 
             <div className="mx-auto my-4 h-px w-20 bg-[#d9a5a8]" />
 
-            <p className="font-serif text-xl italic text-[#4c4145]">
+            <h3 className="mb-5 font-serif text-2xl italic text-[#754b52]">
               Inspirez-vous, puis imaginez le vôtre ✨
-            </p>
+            </h3>
 
-            {/* Présentation et catégories */}
+            {/* Présentation  */}
             <div>
               <p className="text-base leading-8 text-[#55484b]">
                 Découvrez les créations Mes Boucles et Moi et choisissez le
@@ -142,40 +142,13 @@ export default async function HomePage() {
                 personnalisées selon vos envies.
               </p>
 
-              {/* <div className="mt-8 grid grid-cols-2 gap-4">
-                {categories.map((category) => (
-                  <Link
-                    key={category.id}
-                    href={category.link}
-                    className="group overflow-hidden rounded-xl border border-[#e9ceca]  transition hover:-translate-y-1 hover:shadow-md"
-                  >
-                    <div className="aspect-[5/4] overflow-hidden">
-                      <img
-                        src={category.image}
-                        alt={category.name}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="p-3 text-center">
-                      <h3 className="font-serif text-lg text-[#754b52]">
-                        {category.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#8d7779]">Découvrir →</p>
-                    </div>
-                  </Link>
-                ))}
-              </div> */}
-
-              <div className="mt-8 text-center lg:text-left">
-                <Link
-                  href="/creations"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
-                >
-                  Découvrir les créations
-                  <span>→</span>
-                </Link>
-              </div>
+              <Link
+                href="/creations"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
+              >
+                Découvrir les créations
+                <span>→</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -195,7 +168,7 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="text-center lg:text-left">
+          <div className="text-center">
             <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#b77b80]">
               Votre imagination
             </p>
@@ -204,7 +177,7 @@ export default async function HomePage() {
               Personnalisation
             </h2>
 
-            <div className="mx-auto my-5 h-px w-20 bg-[#d9a5a8] lg:mx-0" />
+            <div className="mx-auto my-4 h-px w-20 bg-[#d9a5a8]" />
 
             <h3 className="mb-5 font-serif text-2xl italic text-[#754b52]">
               Un bijou qui vous ressemble
