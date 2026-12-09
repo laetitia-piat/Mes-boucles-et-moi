@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Allura, Cormorant_Garamond, Lora } from "next/font/google";
 
 import "./globals.css";
+import { CartProvider } from "@/context/cartContext";
 
 const allura = Allura({
   subsets: ["latin"],
@@ -44,7 +45,7 @@ export default function RootLayout({
         }}
         className="min-h-screen"
       >
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );

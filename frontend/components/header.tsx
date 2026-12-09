@@ -5,9 +5,11 @@ import Image from "next/image";
 import { Heart, Menu, X, ShoppingBag } from "lucide-react";
 import { NavLink } from "./navLink";
 import { HeaderIcon } from "./headerIcon";
+import { useCart } from "@/context/cartContext";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { count, ready } = useCart();
   return (
     <header className="relative z-50 backdrop-blur">
       <div className="mx-auto flex h-24 max-w-[1450px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
@@ -47,11 +49,19 @@ export function Header() {
             <Heart />
           </HeaderIcon>
 
-          <HeaderIcon label="Mon panier" badge={0}>
-            <NavLink href="/panier">
-              <ShoppingBag />
-            </NavLink>
-          </HeaderIcon>
+          <Link
+            href="/panier"
+            aria-label={`Mon panier, ${count} article(s)`}
+            className="relative flex h-10 w-10 items-center justify-center"
+          >
+            <ShoppingBag className="h-6 w-6 stroke-[1.4]" />
+
+            {ready && (
+              <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ea7185] px-1 text-[10px] text-white">
+                {count}
+              </span>
+            )}
+          </Link>
 
           <button
             type="button"

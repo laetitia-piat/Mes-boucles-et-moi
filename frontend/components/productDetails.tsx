@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Truck,
 } from "lucide-react";
+import { useCart } from "@/context/cartContext";
 
 type Product = {
   id: number;
@@ -42,6 +43,8 @@ export default function ProductDetails({ product }: Props) {
   const [material, setMaterial] = useState("Argent 925");
   const [personalization, setPersonalization] = useState("");
   const [chain, setChain] = useState("45 cm (standard)");
+  const { addItem } = useCart();
+  const [added, setAdded] = useState(false);
 
   const image = product.image || "/images/product_moonNecklace.png";
 
@@ -51,6 +54,28 @@ export default function ProductDetails({ product }: Props) {
 
   function increaseQuantity() {
     setQuantity((prev) => prev + 1);
+  }
+
+  function handleAddToCart() {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      image,
+      quantity,
+      color:
+        colors.find((color) => color.value === selectedColor)?.name ??
+        selectedColor,
+      material,
+      personalization,
+      chain,
+    });
+
+    setAdded(true);
+
+    window.setTimeout(() => {
+      setAdded(false);
+    }, 2000);
   }
 
   return (
@@ -236,11 +261,21 @@ export default function ProductDetails({ product }: Props) {
             {/* Ajouter panier */}
             <button
               type="button"
+              onClick={handleAddToCart}
               className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-[#df6880] to-[#f09a9d] px-6 py-4 font-medium text-white shadow-md transition hover:opacity-90"
             >
-              AJOUTER AU PANIER
+              {added ? "AJOUTÉ AU PANIER !" : "AJOUTER AU PANIER"}
               <ShoppingBag className="h-5 w-5" />
             </button>
+
+            {added && (
+              <Link
+                href="/panier"
+                className="mt-3 block text-center text-sm text-[#a66c74] underline underline-offset-4"
+              >
+                Voir mon panier
+              </Link>
+            )}
 
             {/* Arguments */}
             <div className="mt-8 grid grid-cols-3 gap-3 border-b border-[#eadbd5] pb-7 text-center text-xs">
