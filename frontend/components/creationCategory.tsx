@@ -9,7 +9,7 @@ type Category = {
   link: string;
 };
 
-export async function BoutiqueCategories() {
+export async function CreationCategories() {
   const categories = await getCategories();
   return (
     <section className=" px-4 py-8 sm:px-6 lg:px-10">

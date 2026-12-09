@@ -89,8 +89,8 @@ export default function ProductDetails({ product }: Props) {
 
           <span>›</span>
 
-          <Link href="/boutique" className="hover:text-[#df6880]">
-            Boutique
+          <Link href="/creation" className="hover:text-[#df6880]">
+            Créations
           </Link>
 
           <span>›</span>

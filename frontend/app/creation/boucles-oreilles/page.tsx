@@ -1,5 +1,5 @@
 import { AnnouncementBar } from "@/components/announcementBar";
-import { BoutiqueCategories } from "@/components/boutiqueCategory";
+import { CreationCategories } from "@/components/creationCategory";
 import { Header } from "@/components/header";
 import { ProductCard } from "@/components/productCard";
 import { StorySection } from "@/components/storySection";
@@ -12,7 +12,7 @@ export default async function EarringsPage() {
     <main className="min-h-screen overflow-hidden text-[#182132]">
       <AnnouncementBar />
       <Header />
-      <BoutiqueCategories />
+      <CreationCategories />
       <div className="max-w-[1320px] mx-auto grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {products.map((product: any) => (
           <ProductCard key={product.id} {...product} />

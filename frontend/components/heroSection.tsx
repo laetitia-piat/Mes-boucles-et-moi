@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export function HeroSection() {
   return (
@@ -12,13 +11,6 @@ export function HeroSection() {
           priority
           className="object-contain"
         />
-        {/* <Link
-          href="/boutique"
-          className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#df6880] to-[#f09a9d] px-4 py-2
-          text-sm shadow-lg md:bottom-1 md:left-1/3 md:px-6 md:py-3 md:text-base"
-        >
-          DÉCOUVRIR LA BOUTIQUE
-        </Link> */}
       </div>
     </section>
   );

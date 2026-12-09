@@ -9,28 +9,28 @@ CATEGORIES = [
         "name": "Colliers",
         "description": "Brillez avec élégance",
         "image": "/images/category_necklaces.png",
-        "link": "/boutique/colliers",
+        "link": "/creation/colliers",
     },
     {
         "id": 2,
         "name": "Boucles d'oreilles",
         "description": "Légères et pleines de charme",
         "image": "/images/category_earrings.png",
-        "link": "/boutique/boucles-oreilles",
+        "link": "/creation/boucles-oreilles",
     },
     {
         "id": 3,
         "name": "Bracelets",
         "description": "Délicats et raffinés",
         "image": "/images/category_bracelets.png",
-        "link": "/boutique/bracelets",
+        "link": "/creation/bracelets",
     },
     {
         "id": 4,
         "name": "Porte-clés",
         "description": "Emportez votre magie",
         "image": "/images/category-keyring.png",
-        "link": "/boutique/porte-cles",
+        "link": "/creation/porte-cles",
     },
 ]
 

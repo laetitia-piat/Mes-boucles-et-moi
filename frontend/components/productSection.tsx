@@ -31,10 +31,10 @@ export async function ProductsSection() {
 
         <div className="mt-4 text-center">
           <Link
-            href="/boutique"
+            href="/creation"
             className="inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#df6880] to-[#f2969b] px-8 py-3 font-serif uppercase tracking-wide text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
           >
-            Voir toute la boutique
+            Voir les créations
             <PawPrint className="h-5 w-5" />
           </Link>
         </div>
