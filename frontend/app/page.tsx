@@ -41,7 +41,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fffaf8] text-[#182132]">
+    <main className="min-h-screen overflow-hidden text-[#182132]">
       <AnnouncementBar />
       <Header />
 
@@ -142,7 +142,7 @@ export default async function HomePage() {
                 personnalisées selon vos envies.
               </p>
 
-              <div className="mt-8 grid grid-cols-2 gap-4">
+              {/* <div className="mt-8 grid grid-cols-2 gap-4">
                 {categories.map((category) => (
                   <Link
                     key={category.id}
@@ -165,7 +165,7 @@ export default async function HomePage() {
                     </div>
                   </Link>
                 ))}
-              </div>
+              </div> */}
 
               <div className="mt-8 text-center lg:text-left">
                 <Link

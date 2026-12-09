@@ -32,13 +32,6 @@ CATEGORIES = [
         "image": "/images/category-keyring.png",
         "link": "/boutique/porte-cles",
     },
-    {
-        "id": 5,
-        "name": "Collections",
-        "description": "Pour faire plaisir",
-        "image": "/images/category-collections.png",
-        "link": "/boutique/collections",
-    },
 ]
 
 
