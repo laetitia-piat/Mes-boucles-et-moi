@@ -38,11 +38,11 @@ export default function RootLayout({
         style={{
           backgroundImage: "url('/images/background.png')",
           backgroundSize: "cover",
-          backgroundPosition: "center bottom",
+          backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",
-          //backgroundAttachment: "fixed",
+          backgroundAttachment: "fixed",
         }}
-        className="min-h-screen bg-[#fffaf7]"
+        className="min-h-screen"
       >
         {children}
       </body>

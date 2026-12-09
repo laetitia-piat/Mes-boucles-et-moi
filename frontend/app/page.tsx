@@ -41,7 +41,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden text-[#182132]">
+    <main className="min-h-screen overflow-hidden bg-transparent text-[#182132]">
       <AnnouncementBar />
       <Header />
 
@@ -51,7 +51,7 @@ export default async function HomePage() {
       {/* 1. COLLECTION SIGNATURE */}
       <section
         id="collection-signature"
-        className="relative px-4 py-16 sm:px-6 lg:px-10"
+        className="relative px-4 py-10 sm:px-6 lg:px-10 bg-transparent"
       >
         <div className="mx-auto max-w-[1300px]">
           <div className="mb-10 text-center">
@@ -110,7 +110,7 @@ export default async function HomePage() {
       {/* 2. LES CRÉATIONS */}
       <section
         id="creations"
-        className="relative bg-[#f9eeeb] px-4 py-16 sm:px-6 lg:px-10"
+        className="relative  px-4 py-16 sm:px-6 lg:px-10 bg-transparent"
       >
         <div className="mx-auto max-w-[1300px] grid items-center gap-10 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl">
@@ -147,7 +147,7 @@ export default async function HomePage() {
                   <Link
                     key={category.id}
                     href={category.link}
-                    className="group overflow-hidden rounded-xl border border-[#e9ceca] bg-[#fffaf8] transition hover:-translate-y-1 hover:shadow-md"
+                    className="group overflow-hidden rounded-xl border border-[#e9ceca]  transition hover:-translate-y-1 hover:shadow-md"
                   >
                     <div className="aspect-[5/4] overflow-hidden">
                       <img
@@ -182,7 +182,10 @@ export default async function HomePage() {
       </section>
 
       {/* 3. PERSONNALISATION */}
-      <section id="personnalisation" className="px-4 py-16 sm:px-6 lg:px-10">
+      <section
+        id="personnalisation"
+        className="px-4 py-16 sm:px-6 lg:px-10 bg-transparent"
+      >
         <div className="mx-auto grid max-w-[1300px] items-center gap-10 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl">
             <img
@@ -226,7 +229,7 @@ export default async function HomePage() {
       </section>
 
       {/* LES ENGAGEMENTS */}
-      <section className="border-y border-[#e9d8d4] bg-[#f9eeeb] px-4 py-8">
+      <section className="border-y border-[#e9d8d4]  px-4 py-8">
         <div className="mx-auto grid max-w-[1300px] grid-cols-2 gap-6 text-center sm:grid-cols-3 lg:grid-cols-5">
           {[
             ["✧", "ARGENT 925", "de qualité"],
