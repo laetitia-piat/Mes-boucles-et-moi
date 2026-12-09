@@ -23,10 +23,10 @@ export function Header() {
 
         <nav className="hidden items-center gap-10 lg:flex">
           <NavLink href="/">Accueil</NavLink>
-          <NavLink href="/boutique">Boutique</NavLink>
+          <NavLink href="/collection-signature">Collection</NavLink>
+          <NavLink href="/creation">Créations</NavLink>
           <NavLink href="/personnalisation">Personnalisation</NavLink>
           <NavLink href="/a-propos">À propos</NavLink>
-          <NavLink href="/journal">Journal</NavLink>
           <NavLink href="/contact">Contact</NavLink>
         </nav>
 
@@ -79,11 +79,11 @@ export function Header() {
               </Link>
 
               <Link
-                href="/boutique"
+                href="/collection-signature"
                 onClick={() => setMenuOpen(false)}
                 className="w-full rounded-lg px-4 py-3 text-center transition hover:bg-[#fcebee]"
               >
-                Boutique
+                Collection
               </Link>
 
               <Link

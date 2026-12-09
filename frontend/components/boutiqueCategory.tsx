@@ -15,9 +15,7 @@ export async function BoutiqueCategories() {
     <section className=" px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-7 text-center">
-          <h2 className="font-script text-4xl text-[#30384a]">
-            Notre boutique
-          </h2>
+          <h2 className="font-script text-4xl text-[#30384a]">Les créations</h2>
 
           <p className="mt-1 font-serif text-xs text-[#6f7180] sm:text-sm">
             Découvrez toutes nos créations faites main avec amour.
