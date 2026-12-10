@@ -1,6 +1,31 @@
 from app.database import SessionLocal
 from app.models.category import Category
 from app.models.product import Product
+from app.models.collection import Collection
+
+COLLECTIONS = [
+    {
+        "id": 1,
+        "name": "Lila",
+        "slug": "lila",
+        "description": "Douceur et délicatesse",
+        "image": "/images/collections/lila.jpg",
+    },
+    {
+        "id": 2,
+        "name": "Shadow",
+        "slug": "shadow",
+        "description": "Caractère et élégance",
+        "image": "/images/collections/shadow.jpg",
+    },
+    {
+        "id": 3,
+        "name": "Marley",
+        "slug": "marley",
+        "description": "Couleurs et originalité",
+        "image": "/images/collections/marley.jpg",
+    },
+]
 
 
 CATEGORIES = [
@@ -141,6 +166,17 @@ def seed_products(db):
             for key, value in data.items():
                 setattr(product, key, value)
 
+def seed_collections(db):
+    for data in COLLECTIONS:
+        collection = db.get(Collection, data["id"])
+
+        if collection is None:
+            db.add(Collection(**data))
+        else:
+            for key, value in data.items():
+                setattr(collection, key, value)
+
+    db.flush()
 
 def main():
     db = SessionLocal()
@@ -148,8 +184,9 @@ def main():
     try:
         seed_categories(db)
         seed_products(db)
+        seed_collections(db)
         db.commit()
-        print("✅ Seed terminé : catégories et produits présents en base.")
+        print("✅ Seed terminé : catégories, produits et collections présents en base.")
     except Exception:
         db.rollback()
         print("❌ Erreur pendant le seed, rollback effectué.")

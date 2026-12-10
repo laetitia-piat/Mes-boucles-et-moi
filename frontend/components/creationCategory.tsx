@@ -22,7 +22,7 @@ export async function CreationCategories() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-5">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4">
           {categories.map((category: Category) => (
             <Link
               key={category.name}

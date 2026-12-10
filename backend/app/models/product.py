@@ -51,3 +51,13 @@ class Product(Base):
         "Category",
         back_populates="products"
     )
+
+    collection_id: Mapped[int | None] = mapped_column(
+        ForeignKey("collections.id"),
+        nullable=True
+    )
+
+    collection = relationship(
+        "Collection",
+        back_populates="products"
+    )
