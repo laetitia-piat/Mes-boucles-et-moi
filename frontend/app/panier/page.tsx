@@ -119,22 +119,29 @@ export default function PanierPage() {
                             {item.name}
                           </h3>
 
-                          <p className="mt-2 text-sm text-[#766568]">
-                            Couleur : {item.color}
-                          </p>
+                          {item.color && (
+                            <p className="mt-2 text-sm text-[#766568]">
+                              Couleur : {item.color}
+                            </p>
+                          )}
 
-                          <p className="text-sm text-[#766568]">
-                            Matière : {item.material}
-                          </p>
+                          {item.material && (
+                            <p className="text-sm text-[#766568]">
+                              Matière : {item.material}
+                            </p>
+                          )}
 
-                          <p className="text-sm text-[#766568]">
-                            Personnalisation :{" "}
-                            {item.personalization || "Aucune"}
-                          </p>
+                          {item.personalization && (
+                            <p className="text-sm text-[#766568]">
+                              Personnalisation : {item.personalization}
+                            </p>
+                          )}
 
-                          <p className="text-sm text-[#766568]">
-                            Chaîne : {item.chain}
-                          </p>
+                          {item.chain && (
+                            <p className="text-sm text-[#766568]">
+                              Chaîne : {item.chain}
+                            </p>
+                          )}
 
                           <button
                             onClick={() => removeItem(item.cartId)}

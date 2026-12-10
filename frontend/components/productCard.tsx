@@ -23,10 +23,6 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <article className="max-w-xs group relative overflow-hidden rounded-lg border border-[#eeddd5] bg-[#fffaf7]">
-      <span className="absolute left-0 top-2 z-10 bg-[#ea7e8d] px-2 py-1 text-[10px] text-white">
-        Personnalisable
-      </span>
-
       <button
         type="button"
         aria-label={`Ajouter ${name} aux favoris`}
@@ -47,7 +43,7 @@ export function ProductCard({
 
         <div className="px-3 py-3 text-center">
           <h3 className="font-serif text-sm">{name}</h3>
-          <p className="mt-2 text-xs">à partir de {price} €</p>
+          <p className="mt-2 text-xs">{price} €</p>
 
           <div className="mt-1 flex items-center justify-center gap-1">
             <div className="flex">

@@ -30,19 +30,8 @@ type Props = {
   product: Product;
 };
 
-const colors = [
-  { name: "Violet", value: "#6652a3" },
-  { name: "Rose", value: "#df6880" },
-  { name: "Bleu", value: "#005bad" },
-  { name: "Blanc", value: "#fafafa" },
-];
-
 export default function ProductDetails({ product }: Props) {
   const [quantity, setQuantity] = useState(1);
-  const [selectedColor, setSelectedColor] = useState(colors[0].value);
-  const [material, setMaterial] = useState("Argent 925");
-  const [personalization, setPersonalization] = useState("");
-  const [chain, setChain] = useState("45 cm (standard)");
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
 
@@ -63,12 +52,6 @@ export default function ProductDetails({ product }: Props) {
       price: Number(product.price),
       image,
       quantity,
-      color:
-        colors.find((color) => color.value === selectedColor)?.name ??
-        selectedColor,
-      material,
-      personalization,
-      chain,
     });
 
     setAdded(true);
@@ -106,7 +89,7 @@ export default function ProductDetails({ product }: Props) {
           <section className="flex gap-4">
             {/* Miniatures */}
             <div className="hidden w-[70px] shrink-0 flex-col gap-3 sm:flex">
-              {[1, 2, 3, 4, 5, 6].map((item) => (
+              {[1, 2, 3, 4].map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -157,81 +140,6 @@ export default function ProductDetails({ product }: Props) {
                 {product.description}
               </p>
             )}
-
-            {/* Couleur */}
-            <div className="mt-6">
-              <p className="mb-2 text-sm font-medium">Couleur</p>
-
-              <div className="flex gap-2">
-                {colors.map((color) => (
-                  <button
-                    key={color.value}
-                    type="button"
-                    aria-label={color.name}
-                    title={color.name}
-                    onClick={() => setSelectedColor(color.value)}
-                    className={`h-8 w-8 rounded-full border-2 transition ${
-                      selectedColor === color.value
-                        ? "scale-110 border-[#555]"
-                        : "border-[#ddd]"
-                    }`}
-                    style={{
-                      backgroundColor: color.value,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Matière */}
-            <div className="mt-6">
-              <label className="mb-2 block text-sm font-medium">Matière</label>
-
-              <select
-                value={material}
-                onChange={(e) => setMaterial(e.target.value)}
-                className="w-full rounded-md border border-[#eadbd5] bg-transparent px-4 py-3 outline-none focus:border-[#df6880]"
-              >
-                <option>Argent 925</option>
-                <option>Plaqué or</option>
-                <option>Acier inoxydable</option>
-              </select>
-            </div>
-
-            {/* Personnalisation */}
-            <div className="mt-5">
-              <label className="mb-2 block text-sm font-medium">
-                Personnalisation{" "}
-                <span className="font-normal text-[#999]">(optionnelle)</span>
-              </label>
-
-              <select
-                value={personalization}
-                onChange={(e) => setPersonalization(e.target.value)}
-                className="w-full rounded-md border border-[#eadbd5] bg-transparent px-4 py-3 outline-none focus:border-[#df6880]"
-              >
-                <option value="">Aucune personnalisation</option>
-                <option value="initiale">Ajouter une initiale</option>
-                <option value="prenom">Ajouter un prénom</option>
-                <option value="date">Ajouter une date</option>
-              </select>
-            </div>
-
-            {/* Chaîne */}
-            <div className="mt-5">
-              <label className="mb-2 block text-sm font-medium">Chaîne</label>
-
-              <select
-                value={chain}
-                onChange={(e) => setChain(e.target.value)}
-                className="w-full rounded-md border border-[#eadbd5] bg-transparent px-4 py-3 outline-none focus:border-[#df6880]"
-              >
-                <option>40 cm</option>
-                <option>45 cm (standard)</option>
-                <option>50 cm</option>
-                <option>55 cm</option>
-              </select>
-            </div>
 
             {/* Quantité */}
             <div className="mt-5">

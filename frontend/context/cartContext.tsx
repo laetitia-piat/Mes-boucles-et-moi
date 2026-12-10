@@ -16,10 +16,10 @@ export type CartItem = {
   price: number;
   image: string;
   quantity: number;
-  color: string;
-  material: string;
-  personalization: string;
-  chain: string;
+  color?: string;
+  material?: string;
+  personalization?: string;
+  chain?: string;
 };
 
 type NewCartItem = Omit<CartItem, "cartId">;

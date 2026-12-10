@@ -106,13 +106,24 @@ PRODUCTS = [
 
 
 def seed_categories(db):
+    # Identifiants des catégories présentes dans le seed
+    category_ids = {data["id"] for data in CATEGORIES}
+
+    # Supprimer les catégories qui ne sont plus dans le seed
+    categories_to_delete = db.query(Category).filter(
+        ~Category.id.in_(category_ids)
+    ).all()
+
+    for category in categories_to_delete:
+        db.delete(category)
+
+    # Ajouter ou mettre à jour les catégories
     for data in CATEGORIES:
         category = db.get(Category, data["id"])
 
         if category is None:
             db.add(Category(**data))
         else:
-            # Rend le seed relançable : met à jour les données existantes.
             for key, value in data.items():
                 setattr(category, key, value)
 
