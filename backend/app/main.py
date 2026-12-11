@@ -3,12 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes import category_router
 from app.routes import product_router
+from app.routes import collection_router
 
 
 app = FastAPI()
 
 app.include_router(category_router)
 app.include_router(product_router)
+app.include_router(collection_router)
 
 app.add_middleware(
     CORSMiddleware,

@@ -11,7 +11,7 @@ type Props = {
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
 
-  let collection;
+  /*   let collection;
 
   try {
     collection = await getCollection(slug);
@@ -22,10 +22,16 @@ export default async function CollectionPage({ params }: Props) {
 
   if (!collection) {
     notFound();
+  } */
+
+  const collection = await getCollection(slug);
+
+  if (!collection) {
+    notFound();
   }
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       {/* En-tête de la collection */}
       <section className="relative flex min-h-[350px] items-center justify-center overflow-hidden bg-pink-50">
         {collection.image && (
