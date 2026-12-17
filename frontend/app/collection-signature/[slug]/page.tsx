@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/productCard";
 import { getCollection } from "@/lib/api/collection";
+import { Header } from "@/components/header";
 type Props = {
   params: Promise<{
     slug: string;
@@ -11,19 +12,6 @@ type Props = {
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
 
-  /*   let collection;
-
-  try {
-    collection = await getCollection(slug);
-  } catch (error) {
-    console.error("Erreur lors du chargement de la collection :", error);
-    notFound();
-  }
-
-  if (!collection) {
-    notFound();
-  } */
-
   const collection = await getCollection(slug);
 
   if (!collection) {
@@ -32,6 +20,7 @@ export default async function CollectionPage({ params }: Props) {
 
   return (
     <main className="min-h-screen">
+      <Header />
       {/* En-tête de la collection */}
       <section className="relative flex min-h-[350px] items-center justify-center overflow-hidden bg-pink-50">
         {collection.image && (
