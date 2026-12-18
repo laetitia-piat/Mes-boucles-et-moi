@@ -3,43 +3,23 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { AnnouncementBar } from "@/components/announcementBar";
 import { HeroSection } from "@/components/heroSection";
-import { getCategories } from "@/lib/api/category";
+import { getCollections } from "@/lib/api/collection";
 
-type Category = {
-  id: number;
+type Collection = {
   name: string;
   description: string;
   image: string;
-  link: string;
+  slug: string;
 };
 
-const collections = [
-  {
-    name: "Lila",
-    image: "/images/collections/lila.jpg",
-    description: "Douceur et délicatesse",
-  },
-  {
-    name: "Shadow",
-    image: "/images/collections/shadow.jpg",
-    description: "Caractère et élégance",
-  },
-  {
-    name: "Marley",
-    image: "/images/collections/marley.jpg",
-    description: "Couleurs et originalité",
-  },
-];
-
 export default async function HomePage() {
-  let categories: Category[] = [];
+  let collections: Collection[] = [];
 
   try {
-    categories = await getCategories();
+    collections = await getCollections();
   } catch (error) {
-    console.error("Erreur lors du chargement des catégories :", error);
+    console.error("Erreur lors du chargement des collections :", error);
   }
-
   return (
     <main className="min-h-screen overflow-hidden bg-transparent text-[#182132]">
       <AnnouncementBar />
@@ -74,7 +54,7 @@ export default async function HomePage() {
             {collections.map((collection) => (
               <Link
                 key={collection.name}
-                href="/collection-signature"
+                href={`/collection-signature/${collection.slug}`}
                 className="group relative overflow-hidden rounded-2xl"
               >
                 <div className="aspect-[4/3] overflow-hidden">
